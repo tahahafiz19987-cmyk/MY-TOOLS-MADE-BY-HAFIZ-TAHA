@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hafiz Taha Mega Tools</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial;
+}
+
+body{
+    background:#0f172a;
+    color:white;
+    padding:20px;
+}
+
+h1{
+    text-align:center;
+    margin-bottom:10px;
+    color:#38bdf8;
+}
+
+p{
+    text-align:center;
+    margin-bottom:25px;
+    color:#cbd5e1;
+}
+
+.container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:20px;
+}
+
+.card{
+    background:#1e293b;
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 0 10px rgba(0,0,0,0.5);
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:scale(1.03);
+}
+
+.card h2{
+    margin-bottom:15px;
+    color:#38bdf8;
+}
+
+input,textarea,select{
+    width:100%;
+    padding:10px;
+    margin-top:10px;
+    border:none;
+    border-radius:8px;
+    outline:none;
+    background:#334155;
+    color:white;
+}
+
+button{
+    margin-top:10px;
+    padding:10px;
+    width:100%;
+    border:none;
+    border-radius:8px;
+    background:#38bdf8;
+    color:black;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#0ea5e9;
+}
+
+.result{
+    margin-top:10px;
+    background:#334155;
+    padding:10px;
+    border-radius:8px;
+    word-wrap:break-word;
+}
+
+footer{
+    text-align:center;
+    margin-top:30px;
+    color:#94a3b8;
+}
+</style>
+</head>
+<body>
+
+<h1>🔥 Hafiz Taha Mega Tools Website</h1>
+<p>Useful tools for everyone | Learning + Fun + Productivity</p>
+
+<div class="container">
+
+<!-- Calculator -->
+<div class="card">
+<h2>🧮 Calculator</h2>
+<input type="number" id="num1" placeholder="First Number">
+<input type="number" id="num2" placeholder="Second Number">
+<select id="operator">
+<option value="+">+</option>
+<option value="-">-</option>
+<option value="*">*</option>
+<option value="/">/</option>
+</select>
+<button onclick="calculate()">Calculate</button>
+<div class="result" id="calcResult"></div>
+</div>
+
+<!-- Password Generator -->
+<div class="card">
+<h2>🔐 Password Generator</h2>
+<input type="number" id="passLength" placeholder="Password Length">
+<button onclick="generatePassword()">Generate Password</button>
+<div class="result" id="passwordResult"></div>
+</div>
+
+<!-- Text Counter -->
+<div class="card">
+<h2>📄 Text Counter</h2>
+<textarea id="textInput" rows="5" placeholder="Write something..."></textarea>
+<button onclick="countText()">Count</button>
+<div class="result" id="textResult"></div>
+</div>
+
+<!-- Age Calculator -->
+<div class="card">
+<h2>🎂 Age Calculator</h2>
+<input type="date" id="birthDate">
+<button onclick="calculateAge()">Calculate Age</button>
+<div class="result" id="ageResult"></div>
+</div>
+
+<!-- Random Quote -->
+<div class="card">
+<h2>💡 Motivation Quotes</h2>
+<button onclick="showQuote()">Show Quote</button>
+<div class="result" id="quoteResult"></div>
+</div>
+
+<!-- Color Generator -->
+<div class="card">
+<h2>🎨 Random Color Generator</h2>
+<button onclick="generateColor()">Generate Color</button>
+<div class="result" id="colorResult"></div>
+</div>
+
+<!-- BMI Calculator -->
+<div class="card">
+<h2>🏃 BMI Calculator</h2>
+<input type="number" id="weight" placeholder="Weight KG">
+<input type="number" id="height" placeholder="Height CM">
+<button onclick="calculateBMI()">Calculate BMI</button>
+<div class="result" id="bmiResult"></div>
+</div>
+
+<!-- Notes -->
+<div class="card">
+<h2>📝 Quick Notes</h2>
+<textarea id="notes" rows="5" placeholder="Write notes..."></textarea>
+<button onclick="saveNotes()">Save Notes</button>
+<div class="result" id="notesResult"></div>
+</div>
+
+</div>
+
+<footer>
+Made By Hafiz Taha 🚀
+</footer>
+
+<script>
+
+function calculate(){
+let n1 = parseFloat(document.getElementById("num1").value);
+let n2 = parseFloat(document.getElementById("num2").value);
+let op = document.getElementById("operator").value;
+let result;
+
+if(op==="+") result=n1+n2;
+if(op==="-") result=n1-n2;
+if(op==="*") result=n1*n2;
+if(op==="/") result=n1/n2;
+
+document.getElementById("calcResult").innerHTML="Result: "+result;
+}
+
+function generatePassword(){
+let length=document.getElementById("passLength").value;
+let chars="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789@#$%";
+let pass="";
+
+for(let i=0;i<length;i++){
+pass += chars.charAt(Math.floor(Math.random()*chars.length));
+}
+
+document.getElementById("passwordResult").innerHTML=pass;
+}
+
+function countText(){
+let text=document.getElementById("textInput").value;
+let words=text.trim().split(/\s+/).length;
+let chars=text.length;
+
+document.getElementById("textResult").innerHTML=
+"Words: "+words+"<br>Characters: "+chars;
+}
+
+function calculateAge(){
+let birth=document.getElementById("birthDate").value;
+let birthDate=new Date(birth);
+let today=new Date();
+
+let age=today.getFullYear()-birthDate.getFullYear();
+
+document.getElementById("ageResult").innerHTML=
+"Your Age: "+age+" Years";
+}
+
+function showQuote(){
+let quotes=[
+"Never give up 🔥",
+"Success comes from hard work 💪",
+"Dream big 🚀",
+"Believe in yourself 🌟",
+"Stay positive 😊"
+];
+
+let random=quotes[Math.floor(Math.random()*quotes.length)];
+
+document.getElementById("quoteResult").innerHTML=random;
+}
+
+function generateColor(){
+let color="#" + Math.floor(Math.random()*16777215).toString(16);
+
+document.getElementById("colorResult").innerHTML=color;
+document.getElementById("colorResult").style.background=color;
+}
+
+function calculateBMI(){
+let weight=document.getElementById("weight").value;
+let height=document.getElementById("height").value / 100;
+
+let bmi=(weight/(height*height)).toFixed(1);
+
+document.getElementById("bmiResult").innerHTML=
+"Your BMI: "+bmi;
+}
+
+function saveNotes(){
+let notes=document.getElementById("notes").value;
+
+localStorage.setItem("hafizNotes",notes);
+
+document.getElementById("notesResult").innerHTML=
+"Notes Saved Successfully ✅";
+}
+
+window.onload=function(){
+let saved=localStorage.getItem("hafizNotes");
+
+if(saved){
+document.getElementById("notes").value=saved;
+}
+}
+
+</script>
+
+</body>
+</html>
